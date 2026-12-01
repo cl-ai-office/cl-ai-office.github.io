@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CL's AI Office</title>
+<meta name="description" content="버즈 · 우디 · 제시 3인 연합 지휘 데스크 — 업무·일정·한도 상태 공개 요약본">
+<meta property="og:title" content="CL's AI Office">
+<meta property="og:description" content="버즈 · 우디 · 제시 3인 연합 지휘 데스크 — 업무·일정·한도 상태 공개 요약본">
+<meta property="og:site_name" content="CL's AI Office">
+<meta name="twitter:title" content="CL's AI Office">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#fdf5e4">
+<link rel="icon" href="assets/buzz-head.png?v=3">
+<link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 헤더 ================= -->
+  <header class="card head">
+    <div class="head-row">
+      <div class="avatar"><img src="assets/buzz-head.png?v=3" alt="버즈"></div>
+      <div class="head-txt">
+        <h1 id="roomTitle">CL's AI Office</h1>
+        <p class="sub" id="roomSub">버즈 · 우디 · 제시 3인 연합 지휘 데스크</p>
+      </div>
+    </div>
+
+    <div class="badges">
+      <span class="pill pill--ok" id="onlinePill"><i class="dot"></i><span>확인 중</span></span>
+      <button class="pill pill--btn" id="refreshBtn" type="button">🔄 새로고침</button>
+      <button class="pill pill--btn" id="membersBtn" type="button">🔑 멤버별 접속 안내</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn--gold" id="bossBtn" type="button">👑 <span class="lbl-lg">대장님 모드</span><span class="lbl-sm">대장님</span></button>
+      <button class="btn btn--green" id="bigStageBtn" type="button">🏛 <span class="lbl-lg">대회의장 크게 열기</span><span class="lbl-sm">크게 열기</span></button>
+      <button class="btn btn--plain" id="ruleBtn" type="button">📋 <span class="lbl-lg">한도 인계 규칙</span><span class="lbl-sm">인계 규칙</span></button>
+    </div>
+  </header>
+
+  <!-- ================= 동기화 상태 ================= -->
+  <section class="card sync">
+    <p class="sync-main">⚡ <b id="syncMode">불러오는 중</b> · 마지막 업데이트: <b id="syncAt">—</b></p>
+    <p class="sync-next">⏰ <span id="syncNext">—</span></p>
+  </section>
+
+  <!-- ================= 무대 ================= -->
+  <section class="card stage-card" id="stageCard">
+    <div class="garland" id="garland" aria-hidden="true"></div>
+    <div class="stage-head">
+      <h2>🤠 피클 아지트 무대 <span class="chip">ANDY'S ROOM</span></h2>
+      <div class="stage-tools">
+        <button class="mini" id="stageToggle" type="button">⌃ 무대 접기</button>
+        <button class="mini mini--blue" id="stageWide" type="button">🔍 대회의장 크게 보기</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="stage-inner">
+        <div class="speech sp--woody" data-who="woody"><span>—</span></div>
+        <div class="speech sp--buzz" data-who="buzz"><span>—</span></div>
+        <div class="speech sp--jessie" data-who="jessie"><span>—</span></div>
+        <img class="actor actor--woody" data-who="woody" src="assets/woody.png?v=8" alt="우디">
+        <img class="actor actor--buzz" data-who="buzz" src="assets/buzz.png" alt="버즈">
+        <img class="actor actor--jessie" data-who="jessie" src="assets/jessie.png?v=3" alt="제시">
+      </div>
+      <div class="tags">
+        <span class="tag tag--woody" data-who="woody">🤠 우디 <em>Sub 1 · 세컨폰</em></span>
+        <span class="tag tag--buzz" data-who="buzz">🚀 버즈 <em>Main · 본폰</em></span>
+        <span class="tag tag--jessie" data-who="jessie">👒 제시 <em>Sub 2 · 서드폰</em></span>
+      </div>
+    </div>
+    <p class="stage-note" id="stageNote"></p>
+  </section>
+
+  <!-- ================= 탭 ================= -->
+  <nav class="tabs" id="tabs">
+    <button class="tab is-on" data-tab="room" type="button">🏛 대회의실 · 전체 보고</button>
+    <button class="tab" data-tab="desk" type="button">🎯 지휘실 · 멤버별 지시</button>
+    <button class="tab" data-tab="plan" type="button">📋 체크리스트 &amp; 자동 스케줄</button>
+  </nav>
+
+  <!-- ---- 탭 1 : 대회의실 ---- -->
+  <div class="panel is-on" id="panel-room">
+    <div class="kpis" id="kpiGrid"></div>
+
+    <h3 class="sec-title">🎯 주요 진행 안건</h3>
+    <div class="projects" id="projectList"></div>
+
+    <h3 class="sec-title">👥 멤버별 현황</h3>
+    <div class="members" id="memberList"></div>
+    <p class="m-limit-note" id="limitNote"></p>
+
+    <h3 class="sec-title">📣 오늘의 보고 타임라인</h3>
+    <ul class="feed" id="feedList"></ul>
+  </div>
+
+  <!-- ---- 탭 2 : 지휘실 ---- -->
+  <div class="panel" id="panel-desk">
+    <p class="panel-lead">멤버별 담당 범위와 지금 걸려 있는 일입니다. 지시는 피클 대화방에서 원문으로 전달하고, 결과는 여기로 모읍니다.</p>
+    <div class="desk" id="deskList"></div>
+  </div>
+
+  <!-- ---- 탭 3 : 체크리스트 & 스케줄 ---- -->
+  <div class="panel" id="panel-plan">
+    <h3 class="sec-title">⏰ 자동 스케줄</h3>
+    <ul class="sched" id="schedList"></ul>
+    <h3 class="sec-title">✅ 확인 대기 체크리스트</h3>
+    <ul class="check" id="checkList"></ul>
+  </div>
+
+  <!-- ================= 한도 인계 규칙 ================= -->
+  <section class="card handoff" id="handoff">
+    <h2 class="handoff-title">📋 일일 한도 인계 규칙</h2>
+    <p class="handoff-trigger" id="handoffTrigger"></p>
+    <p class="handoff-rule" id="handoffRule"></p>
+    <ol class="handoff-template" id="handoffTemplate"></ol>
+    <ul class="handoff-notes" id="handoffNotes"></ul>
+  </section>
+
+  <footer class="foot">
+    <p id="privacyNote"></p>
+    <p class="foot-meta">최근 갱신 <span id="footAt">—</span> · <a href="data/status.json">data/status.json</a> 만 고치면 이 화면이 그대로 바뀝니다.</p>
+  </footer>
+</div>
+
+<!-- ================= 접속 안내 모달 ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">🔑 멤버별 접속 안내</h2>
+      <button class="x" id="modalClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <p class="modal-foot">이 페이지는 로그인 없는 공개 요약본입니다. 계정·주소 같은 민감 정보는 여기에 담지 않습니다.</p>
+  </div>
+</div>
+
+<script src="app.js?v=9"></script>
+</body>
+</html>
