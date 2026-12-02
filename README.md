@@ -1,6 +1,6 @@
 # CL's AI Office ☁️🚀
 
-버즈 · 우디 · 제시 3인 연합 지휘 데스크 — CL 님의 업무·일정·한도 상태를 한 화면에서 보는 대회의실입니다.
+버즈 · 우디 · 제시 3인 연합 · 대장님 지휘 데스크 — CL 님의 업무·일정·한도 상태를 한 화면에서 보는 대회의실입니다.
 
 - 주소: https://cl-ai-office.github.io/
 - 성격: **공개 페이지**입니다. 주소·연락처·계좌/카드 번호·주민번호·상세 진료 내용은 올리지 않습니다. 업무·일정·재고·한도 요약만 담습니다.
@@ -19,6 +19,7 @@ assets/             room-3d.jpg (무대 배경, 3D 영화 고증 앤디의 방),
 
 1. `data/status.json`을 연다.
 2. 아래 항목을 고친다.
+   - `meta.subtitle` — 헤더 제목 아래 한 줄 부제. **화면에는 이 한 줄만 나옵니다**(`app.js`가 `subtitle`만 그리고, 비어 있을 때만 `ownerLine`으로 대체). 문구를 늘리려면 여기 한 곳만 고치면 되고, `ownerLine`을 함께 적으면 중복으로 보이므로 쓰지 않습니다.
    - `meta.lastUpdated`, `meta.lastUpdatedAt`, `meta.nextUpdate` — 갱신 시각·다음 확인
    - `members[].bubble` — 무대 말풍선 한 줄 상태
    - `members[].handle` / `members[].device` — 역할 표기만 씁니다(`Main · 본폰`, `Sub 1 · 세컨폰`, `Sub 2 · 서드폰`). 실명·계정 핸들은 적지 않습니다.

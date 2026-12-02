@@ -125,7 +125,9 @@
 
     $("#roomTitle").innerHTML = esc(m.roomTitle || "CL's AI Office") +
       (m.roomEmoji ? ' <span class="ttl-emoji">' + esc(m.roomEmoji) + "</span>" : "");
-    $("#roomSub").textContent = (m.subtitle ? m.subtitle + " · " : "") + (m.ownerLine || "");
+    // 헤더 부제는 한 줄만 표시한다. subtitle이 있으면 그것만 쓰고, 없을 때만 ownerLine으로 대체한다.
+    // (예전에는 subtitle + " · " + ownerLine으로 이어 붙여 같은 문구가 두 번 나왔다.)
+    $("#roomSub").textContent = (m.subtitle || "").trim() || (m.ownerLine || "").trim();
     document.title = (m.roomTitle || "CL's AI Office") + " — 대회의실";
 
     var online = (data.members || []).filter(function (x) { return x.online !== false; }).length;
